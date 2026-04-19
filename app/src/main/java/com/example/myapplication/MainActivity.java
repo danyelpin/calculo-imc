@@ -35,7 +35,7 @@ public class MainActivity extends AppCompatActivity  {
 
                 double imc = peso / (altura * altura);
 
-                textView.setText("IMC: " + imc);
+                textView.setText("IMC: " + String.format("%.2f", imc));
             } else {
                 textView.setText("Preencha os campos!");
             }
