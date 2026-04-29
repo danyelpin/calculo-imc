@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -28,17 +29,28 @@ public class MainActivity extends AppCompatActivity  {
             String strPesoP = txtPesoP.getText().toString();
             String strAlturaA = txtAlturaA.getText().toString();
 
-            if (!strPesoP.isEmpty() && !strAlturaA.isEmpty()) {
-
-                double peso = Double.parseDouble(strPesoP);
-                double altura = Double.parseDouble(strAlturaA);
-
-                double imc = peso / (altura * altura);
-
-                textView.setText("IMC: " + String.format("%.2f", imc));
-            } else {
-                textView.setText("Preencha os campos!");
+            if (strPesoP.isEmpty()){
+                txtPesoP.setError("Informe o peso");
+                txtPesoP.requestFocus();
+                return;
             }
+            if (strAlturaA.isEmpty()){
+                txtAlturaA.setError("Informe o peso");
+                txtAlturaA.requestFocus();
+                return;
+            }
+
+            Double peso = Double.parseDouble(strPesoP);
+            Double altura = Double.parseDouble(strAlturaA);
+            Intent i = new Intent(getApplicationContext(), MainActivity2.class);
+            i.putExtra("pesoUsr", peso);
+            i.putExtra("alturaUsr", altura);
+            startActivity(i);
         });
 
     }}
+
+
+//EditText é o plain text
+
+
